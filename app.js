@@ -1,7 +1,7 @@
 import express from 'express'
 import http from 'http';
 import path from 'path';
-import socketIO from 'socket.io';
+import { Server } from 'socket.io';
 import Game from './Game.js';
 
 const __dirname = path.resolve();
@@ -10,7 +10,7 @@ const game = new Game();
 
 const app = express();
 const server = http.Server(app);
-const io = socketIO(server, {
+const io = new Server(server, {
     allowRequest: (req, fn) => {
         Object.keys(game.players).length < 3 ? fn(200, true) : fn("Server full", false);
     }
