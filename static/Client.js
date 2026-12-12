@@ -14,7 +14,7 @@ export default class Client {
         this.canvas =  canvas;
         this.setupCanvas(this.canvas);
 
-        this.socket.io.on('connect_error', reason => {
+        this.socket.on('connect_error', reason => {
             this.socket.disconnect();
             console.log(`CONNECT ERROR: ${reason}`);
         });
